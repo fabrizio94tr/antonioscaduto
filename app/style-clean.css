@@ -125,7 +125,8 @@
 /* scorrimento continuo e pagina categoria come alfredopedulla.com */
 :root[data-style="clean"] .nl-more { margin-top: 20px; }
 :root[data-style="clean"] .more-end { height: 1px; }
-:root[data-style="clean"] .cat-head { padding-top: 40px; margin: 0 0 32px; max-width: 846px; }
+:root[data-style="clean"] .cat-cols { display: grid; grid-template-columns: minmax(0, 66%) minmax(0, 1fr); column-gap: 32px; }
+:root[data-style="clean"] .cat-head { padding-top: 40px; margin: 0 0 32px; }
 :root[data-style="clean"] .cat-head h1 { margin: 0 0 16px; font-size: 24px; line-height: 28.8px; font-weight: 600; text-transform: uppercase; color: #000; }
 :root[data-style="clean"] .cat-desc p { margin: 0 0 16px; font-size: 16px; line-height: 24px; font-weight: 400; color: #000; text-align: justify; }
 :root[data-style="clean"] .cat-feed { margin-bottom: 40px; }
@@ -249,7 +250,7 @@
 
 /* ===== responsive ===== */
 @media (max-width: 1023px) {
-  :root[data-style="clean"] .cols { display: block; }
+  :root[data-style="clean"] .cols, :root[data-style="clean"] .cat-cols { display: block; }
   :root[data-style="clean"] .cols > .clean-side { margin-top: 8px; margin-bottom: 40px; }
 }
 @media (max-width: 720px) {

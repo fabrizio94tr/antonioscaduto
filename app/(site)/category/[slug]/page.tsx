@@ -34,15 +34,19 @@ export default async function CategoryPage({ params, searchParams }: P) {
         </div>
       </section>
       <main className="wrap">
-        {/* stile "Pulita": titolo nero e testo di presentazione come alfredopedulla.com */}
-        <section className="cat-head only-clean">
-          <h1>{cat.name}</h1>
-          {cat.description && <div className="cat-desc">{cat.description.split(/\n{2,}/).map((t, i) => <p key={i}>{t}</p>)}</div>}
-        </section>
-        {articles.length === 0 && <p style={{ padding: 20 }}>Nessun articolo in questa categoria.</p>}
-        <div className="cat-feed" style={{ maxWidth: 860 }}>
-          <div className="nl-list">{articles.map((a, i) => <NewsItem key={a.id} a={a} i={i} />)}</div>
-          <MoreNews startPage={page + 1} cat={slug} seen={articles.map((a) => a.slug)} />
+        {/* stile "Pulita": titolo nero e testo di presentazione come alfredopedulla.com, stessa colonna della home */}
+        <div className="cat-cols">
+          <div>
+            <section className="cat-head only-clean">
+              <h1>{cat.name}</h1>
+              {cat.description && <div className="cat-desc">{cat.description.split(/\n{2,}/).map((t, i) => <p key={i}>{t}</p>)}</div>}
+            </section>
+            {articles.length === 0 && <p style={{ padding: 20 }}>Nessun articolo in questa categoria.</p>}
+            <div className="cat-feed">
+              <div className="nl-list">{articles.map((a, i) => <NewsItem key={a.id} a={a} i={i} />)}</div>
+              <MoreNews startPage={page + 1} cat={slug} seen={articles.map((a) => a.slug)} />
+            </div>
+          </div>
         </div>
         <div className="js-pager">
           <Pagination page={page} total={total} size={SIZE} href={(p) => `/category/${slug}${p > 1 ? `?pagina=${p}` : ""}`} />
