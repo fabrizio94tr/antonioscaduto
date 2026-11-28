@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { imgSrcSet, imgUrl } from "@/lib/img";
+
+const W = [480, 800, 1200] as const;
 
 export type LeadSlide = { slug: string; title: string; image: string | null; cat: string };
 
@@ -41,7 +44,7 @@ export default function CleanLead({ slides }: { slides: LeadSlide[] }) {
           <Link key={s.slug} href={`/${s.slug}`} className="cl-slide" aria-label={s.title}>
             {s.image ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={s.image} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" {...(i === 0 ? { fetchPriority: "high" as const } : {})} />
+              <img src={imgSrcSet(s.image, W) ? imgUrl(s.image, 1200) : s.image} srcSet={imgSrcSet(s.image, W)} sizes="(max-width: 720px) 100vw, 850px" alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" {...(i === 0 ? { fetchPriority: "high" as const } : {})} />
             ) : <span className="ph" aria-hidden />}
             <span className="cl-cap">
               <em>{s.cat}</em>

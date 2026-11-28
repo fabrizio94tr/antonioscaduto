@@ -5,6 +5,7 @@ import AuthorCard from "@/components/AuthorCard";
 import KineticBand from "@/components/KineticBandServer";
 import HeroSlider, { type HeroSlide } from "@/components/HeroSlider";
 import MercatoRadar from "@/components/MercatoRadar";
+import MoreNews from "@/components/MoreNews";
 import NewsItem from "@/components/NewsItem";
 import NewsPoller from "@/components/NewsPoller";
 import Newsletter from "@/components/Newsletter";
@@ -61,7 +62,8 @@ export default async function Home() {
             <CleanLead slides={leadSlides} />
             <h2 className="clean-title">News</h2>
             <div className="nl-list">{cleanList.map((a, i) => <NewsItem key={a.id} a={a} i={i} />)}</div>
-            <Link href="/category/news" className="clean-more">Tutte le notizie</Link>
+            {/* niente pulsante "Tutte le notizie": l'elenco continua a scorrere come su alfredopedulla.com */}
+            <MoreNews startPage={2} seen={all.map((a) => a.slug)} />
           </section>
           <TmwTop list={topList} />
           {slides.length > 0 && <HeroSlider slides={slides} />}

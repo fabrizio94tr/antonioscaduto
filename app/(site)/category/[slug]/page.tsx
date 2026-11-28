@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import MoreNews from "@/components/MoreNews";
 import NewsItem from "@/components/NewsItem";
 import Pagination from "@/components/Pagination";
 import { countArticles, getArticles, getCategories } from "@/lib/data";
@@ -26,16 +27,26 @@ export default async function CategoryPage({ params, searchParams }: P) {
   const [articles, total] = await Promise.all([getArticles({ category: slug, limit: SIZE, page }), countArticles(slug)]);
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero no-clean">
         <div className="wrap">
           <h1>{cat.name}</h1>
           <p>{total} articoli{cat.description ? ` · ${cat.description}` : ""}</p>
         </div>
       </section>
       <main className="wrap">
+        {/* stile "Pulita": titolo nero e testo di presentazione come alfredopedulla.com */}
+        <section className="cat-head only-clean">
+          <h1>{cat.name}</h1>
+          {cat.description && <div className="cat-desc">{cat.description.split(/\n{2,}/).map((t, i) => <p key={i}>{t}</p>)}</div>}
+        </section>
         {articles.length === 0 && <p style={{ padding: 20 }}>Nessun articolo in questa categoria.</p>}
-        <div className="nl-list" style={{ maxWidth: 860 }}>{articles.map((a, i) => <NewsItem key={a.id} a={a} i={i} />)}</div>
-        <Pagination page={page} total={total} size={SIZE} href={(p) => `/category/${slug}${p > 1 ? `?pagina=${p}` : ""}`} />
+        <div className="cat-feed" style={{ maxWidth: 860 }}>
+          <div className="nl-list">{articles.map((a, i) => <NewsItem key={a.id} a={a} i={i} />)}</div>
+          <MoreNews startPage={page + 1} cat={slug} seen={articles.map((a) => a.slug)} />
+        </div>
+        <div className="js-pager">
+          <Pagination page={page} total={total} size={SIZE} href={(p) => `/category/${slug}${p > 1 ? `?pagina=${p}` : ""}`} />
+        </div>
       </main>
     </>
   );
