@@ -11,7 +11,10 @@ import Ticker from "./Ticker";
 import { getCategories, getLatestPublished } from "@/lib/data";
 import { scoresEnabled } from "@/lib/scores";
 import { getSettings } from "@/lib/settings";
-import { TEAM_COLORS } from "@/lib/teams";
+import { HIDDEN_CATEGORIES, TEAM_COLORS } from "@/lib/teams";
+
+// categorie importate dal vecchio sito che non riguardano il calcio
+const NOT_FOOTBALL = new Set(["technology"]);
 
 const dateFmt = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const timeFmt = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
@@ -22,6 +25,11 @@ export default async function SiteHeader() {
   const items: NavItem[] = [
     ...(scoresEnabled ? [{ href: "/risultati", label: "Risultati" }] : []),
     ...allCats.filter((c) => c.in_menu).map((c) => ({ href: `/category/${c.slug}`, label: c.name })),
+  ];
+  // menu a tutto schermo (tre linee): dopo le categorie in primo piano, tutte le altre sul calcio
+  const menuItems: NavItem[] = [
+    ...items,
+    ...allCats.filter((c) => !c.in_menu && !HIDDEN_CATEGORIES.has(c.slug) && !NOT_FOOTBALL.has(c.slug)).map((c) => ({ href: `/category/${c.slug}`, label: c.name })),
   ];
   return (
     <>
@@ -47,7 +55,7 @@ export default async function SiteHeader() {
               <LogoBall mode={mode} />
               {settings.site_title}
             </Link>
-            <CleanMenu items={items} />
+            <CleanMenu items={menuItems} />
             <div className="tools no-clean">
               <SearchTrigger />
               {process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && <PushButton vapid={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY} />}
