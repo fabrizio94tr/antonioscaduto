@@ -346,9 +346,19 @@
 /* lo spazio vuoto a destra dell'ultima "O" spostava il nome di 3-4px a sinistra: compensato a sinistra */
 :root[data-style="clean"] .tagline { display: block; font-size: 17px; line-height: 1; padding: 14px 16px 38px; }
 :root[data-style="clean"] .clean-burger { top: 75px; } /* a metà della fascia verde, come alfredopedulla.com */
+/* tre linee del menu un po' più piccole, in proporzione alle lettere del nome */
+:root[data-style="clean"] .clean-burger svg { width: 22px; height: 12px; }
+/* titoli del carosello da computer come alfredopedulla.com (da telefono restano 22/29px) */
+@media (min-width: 721px) { :root[data-style="clean"] .cl-cap strong { font-size: 26px; line-height: 36px; } }
+/* articolo: colonna larga come quella della home (come alfredopedulla.com), stesse righe e stessi a capo */
+:root[data-style="clean"] .article { max-width: none; }
+@media (min-width: 1024px) {
+  :root[data-style="clean"] .art-layout { grid-template-columns: minmax(0, 66%) minmax(0, 1fr); column-gap: 32px; }
+}
 @media (max-width: 1023px) {
   :root[data-style="clean"] .hdr-in { padding-top: 19px; }
   :root[data-style="clean"] .logo { font-size: 29.5px; }
   :root[data-style="clean"] .tagline { font-size: 10.2px; padding: 10px 16px 13px; }
   :root[data-style="clean"] .clean-burger { top: 41px; }
+  :root[data-style="clean"] .clean-burger svg { width: 20px; height: 11px; }
 }
